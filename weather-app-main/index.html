@@ -380,7 +380,6 @@
     </div>
   </main>
 </div>
-
 <script>
   // Configuration object to handle dynamic strings based on unit selection
   let currentUnits = {
@@ -390,43 +389,43 @@
     precip: 'mm'
   };
 
-  // Base URL pointing directly to your raw GitHub asset tree
+  // Corrected direct base path for your repository assets folder
   const ICON_BASE_URL = "https://raw.githubusercontent.com/zaklinaradivojevic/Weather-App/main/weather-app-main/assets/images";
 
-  // Maps Open-Meteo weather codes to your exact repository filenames
+  // Maps Open-Meteo weather codes to your exact .webp asset names
   function getWeatherIconUrl(code) {
     const map = {
-      0: "clear-day.svg",                  // Clear sky
-      1: "cloudy-day.svg",                 // Mainly clear
-      2: "cloudy-day.svg",                 // Partly cloudy
-      3: "cloudy.svg",                     // Overcast
-      45: "fog.svg",                       // Fog
-      48: "fog.svg",                       // Rime fog
-      51: "rain-day.svg",                  // Drizzle: Light
-      53: "rain-day.svg",                  // Drizzle: Moderate
-      55: "rain-day.svg",                  // Drizzle: Dense
-      61: "rain-day.svg",                  // Rain: Slight
-      63: "rain-day.svg",                  // Rain: Moderate
-      65: "rain.svg",                      // Rain: Heavy
-      71: "snow.svg",                      // Snow fall: Slight
-      73: "snow.svg",                      // Snow fall: Moderate
-      75: "snow.svg",                      // Snow fall: Heavy
-      95: "thunderstorm.svg"               // Thunderstorm
+      0: "icon-sunny.webp",                  // Clear sky
+      1: "icon-partly-cloudy.webp",          // Mainly clear
+      2: "icon-partly-cloudy.webp",          // Partly cloudy
+      3: "icon-overcast.webp",               // Overcast
+      45: "icon-fog.webp",                   // Fog
+      48: "icon-fog.webp",                   // Rime fog
+      51: "icon-drizzle.webp",               // Drizzle: Light
+      53: "icon-drizzle.webp",               // Drizzle: Moderate
+      55: "icon-drizzle.webp",               // Drizzle: Dense
+      61: "icon-rain.webp",                  // Rain: Slight
+      63: "icon-rain.webp",                  // Rain: Moderate
+      65: "icon-rain.webp",                  // Rain: Heavy
+      71: "icon-snow.webp",                  // Snow fall: Slight
+      73: "icon-snow.webp",                  // Snow fall: Moderate
+      75: "icon-snow.webp",                  // Snow fall: Heavy
+      95: "icon-storm.webp"                  // Thunderstorm
     };
     
-    const fileName = map[code] || "cloudy.svg";
-    return `${ICON_BASE_URL}/icons/${fileName}`;
+    const fileName = map[code] || "icon-overcast.webp";
+    return `${ICON_BASE_URL}/${fileName}`;
   }
 
-  // Maps metric keys directly to your custom small indicator graphics
+  // Maps metric layout types safely using weather layout icons
   function getMetricIconUrl(type) {
     const metricMap = {
-      feels: "temp.svg",
-      humidity: "humidity.svg",
-      wind: "wind.svg",
-      precip: "rain.svg"
+      feels: "icon-sunny.webp",
+      humidity: "icon-partly-cloudy.webp",
+      wind: "icon-fog.webp",
+      precip: "icon-rain.webp"
     };
-    return `${ICON_BASE_URL}/metrics/${metricMap[type]}`;
+    return `${ICON_BASE_URL}/${metricMap[type]}`;
   }
 
   function formatDate(date) {
@@ -479,7 +478,7 @@
           <div class="date">${formatDate(new Date())}</div>
         </div>
         <div class="hero-display">
-          <img src="${mainIconUrl}" alt="Weather condition" style="width: 80px; height: 80px;">
+          <img src="${mainIconUrl}" alt="Weather condition" style="width: 80px; height: 80px; object-fit: contain;">
           <div class="temp">${temp}°</div>
         </div>
       </div>
@@ -489,25 +488,25 @@
       <div class="metrics-grid">
         <div class="metric-card">
           <div class="label" style="display:flex; align-items:center; gap:0.4rem;">
-            <img src="${getMetricIconUrl('feels')}" style="width:16px; height:16px;"> Feels Like
+            <img src="${getMetricIconUrl('feels')}" style="width:16px; height:16px; object-fit: contain;"> Feels Like
           </div>
           <div class="value">${feels}${currentUnits.temp}</div>
         </div>
         <div class="metric-card">
           <div class="label" style="display:flex; align-items:center; gap:0.4rem;">
-            <img src="${getMetricIconUrl('humidity')}" style="width:16px; height:16px;"> Humidity
+            <img src="${getMetricIconUrl('humidity')}" style="width:16px; height:16px; object-fit: contain;"> Humidity
           </div>
           <div class="value">${humidity}%</div>
         </div>
         <div class="metric-card">
           <div class="label" style="display:flex; align-items:center; gap:0.4rem;">
-            <img src="${getMetricIconUrl('wind')}" style="width:16px; height:16px;"> Wind
+            <img src="${getMetricIconUrl('wind')}" style="width:16px; height:16px; object-fit: contain;"> Wind
           </div>
           <div class="value">${wind} ${currentUnits.wind}</div>
         </div>
         <div class="metric-card">
           <div class="label" style="display:flex; align-items:center; gap:0.4rem;">
-            <img src="${getMetricIconUrl('precip')}" style="width:16px; height:16px;"> Precipitation
+            <img src="${getMetricIconUrl('precip')}" style="width:16px; height:16px; object-fit: contain;"> Precipitation
           </div>
           <div class="value">${precip} ${currentUnits.precip}</div>
         </div>
@@ -525,7 +524,7 @@
       html += `
         <div class="daily-card">
           <span class="day">${day}</span>
-          <img src="${iconUrl}" alt="Forecast" style="width: 32px; height: 32px;">
+          <img src="${iconUrl}" alt="Forecast" style="width: 32px; height: 32px; object-fit: contain;">
           <div class="temps"><span class="max">${maxTemp}°</span><span class="min">${minTemp}°</span></div>
         </div>
       `;
@@ -545,7 +544,7 @@
       html += `
         <div class="hourly-item">
           <div class="time-side">
-            <img src="${iconUrl}" alt="Hourly Forecast" style="width: 24px; height: 24px;"> 
+            <img src="${iconUrl}" alt="Hourly Forecast" style="width: 24px; height: 24px; object-fit: contain;"> 
             <span>${hourLabel}</span>
           </div>
           <span class="temp">${temp}°</span>
@@ -589,8 +588,9 @@
 
     updateWeather('Berlin');
   });
-</script> 
-  
+</script>
+
+   
 </body>
 </html>
 
