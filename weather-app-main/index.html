@@ -388,11 +388,9 @@
     wind: 'km/h',
     precip: 'mm'
   };
-
-  // Corrected direct base path for your repository assets folder
+// FIXED: This raw link lets your browser read the images directly from GitHub without blocking them
   const ICON_BASE_URL = "https://raw.githubusercontent.com/zaklinaradivojevic/Weather-App/main/weather-app-main/assets/images";
-
-  // Maps Open-Meteo weather codes to your exact .webp asset names
+    // Maps Open-Meteo weather codes to your exact .webp asset names
   function getWeatherIconUrl(code) {
     const map = {
       0: "icon-sunny.webp",                  // Clear sky
